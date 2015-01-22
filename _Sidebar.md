@@ -1,1 +1,1 @@
-* [Home](https://github.com/argallmr/mrwindow/wiki/MrWindow) 
+* [Home](https://github.com/argallmr/mrwindow/wiki) 
