@@ -30,7 +30,7 @@ Below you will see examples of plots that you can make using the MrWindow graphi
 ***
 
 ## Grid on Line Plot
-![Grid on Line Plot](https://raw.githubusercontent.com/wiki/argallmr/mrwindow/Gallery/Images/grid_plot.png)
+![Grid on Line Plot](https://raw.githubusercontent.com/wiki/argallmr/mrwindow/Gallery/Images/grid_on_line_plot.png)
 * [Code](https://github.com/argallmr/mrwindow/wiki/Gallery/Programs/grid_plot_mr.pro)
 
 ***
