@@ -42,13 +42,13 @@ Below you will see examples of plots that you can make using the MrWindow graphi
 ***
 
 ## Filled Contour Plot
-![filled Contour Plot](https://raw.githubusercontent.com/wiki/argallmr/mrwindow/Gallery/Images/filled_contour_plot.png)
+![filled Contour Plot](https://raw.githubusercontent.com/wiki/argallmr/mrwindow/Gallery/Images/filled_contour_plot_1.png)
 * [Code](https://github.com/argallmr/mrwindow/wiki/Gallery/Programs/filled_contour_plot_mr.pro)
 
 ***
 
 ## Image Plot with Contours
-![Image Plot with Contours](https://raw.githubusercontent.com/wiki/argallmr/mrwindow/Gallery/Images/image_plot_with_contours.png)
+![Image Plot with Contours](https://raw.githubusercontent.com/wiki/argallmr/mrwindow/Gallery/Images/image_plot_with_contours_overlaid.png)
 * [Code](https://github.com/argallmr/mrwindow/wiki/Gallery/Programs/image_plot_with_contours_mr.pro)
 
 
