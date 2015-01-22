@@ -2,7 +2,7 @@
 ;
 ;+
 ; :Purpose:
-;   Demonstrate how to make a line plot with a legend using IDL's function graphics.
+;   Demonstrate how to make a line plot with a legend using MrWindow graphics.
 ;
 ;   See also::
 ;       http://www.idlcoyote.com/gallery/
@@ -38,27 +38,28 @@ PRO Plot_With_Legend_MR, WINDOW=aWindow
 
     ; Calculate the data range, so you can create a plot with room at the top
     ; of the plot for the legend.
-    maxData = Max(data_1) > Max(data_2)
-    minData = Min(data_1) > Min(data_2)
+    maxData   = Max(data_1) > Max(data_2)
+    minData   = Min(data_1) > Min(data_2)
     dataRange = maxData - minData
-    yrange = [MinData, maxData + (dataRange*0.25)]
+    yrange    = [MinData, maxData + (dataRange*0.25)]
 
     ; Legend Properties
-    items = ['Experiment 1', 'Experiment 2']
-    psyms = [-15, -16]
+    items  = ['Experiment 1', 'Experiment 2']
+    psyms  = [-15, -16]
     colors = ['red7', 'blu7']
     
     ; Create a window for the graphics.
     aWindow = MrWindow(Window_Title='Line Plot with Legend.')
     
     ; Create the plot.
-    thePlot = MrPlot(data_1, PSym=-15, Color='red7', YRange=yrange, YStyle=1, $
-                     XTitle='Time', YTitle='Signal', /Current)
-    theOPlot = MrPlot(data_2, PSym=-16, Color='blu7', Overplot=thePlot)
+    thePlot = MrPlot(data_1, PSYM=-15, COLOR='red7', YRANGE=yrange, YSTYLE=1, $
+                     XTITLE='Time', YTITLE='Signal', /CURRENT)
+    theOPlot = MrPlot(data_2, PSYM=-16, COLOR='blu7', OVERPLOT=thePlot)
 
     ; Add the legend.
-    theLegend = MrLegend(TITLE=items, PSym=psyms, Color=colors, $
-                         Target=thePlot, Location=4)
+    theLegend = MrLegend(LABEL=items, SYMBOL=psyms, SAMPLE_COLOR=colors, $
+                         TARGET=[thePlot, theOPlot], POSITION=[0,1], /RELATIVE, $
+                         /AUTO_TEXT_COLOR)
     
 END ;*****************************************************************
 

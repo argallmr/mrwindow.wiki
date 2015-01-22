@@ -3,7 +3,7 @@
 ;+
 ;
 ; :Purpose:
-;   Demonstrate how to put a grid on a line plot using IDL's function graphics.
+;   Demonstrate how to put a grid on a line plot using MrWindow graphics.
 ;
 ;   See also::
 ;       http://www.idlcoyote.com/gallery/
@@ -29,22 +29,22 @@ PRO Grid_Plot_MR, WINDOW=window
     compile_opt strictarr
 
     ; Example data. Normally passed into the program as a positional parameter.
-    data = cgScaleVector(cgDemoData(1), 30, 1200)
+    data   = cgScaleVector(cgDemoData(1), 30, 1200)
     height = cgScaleVector(Findgen(N_Elements(data)), 0, 6)
-    thick = 2
+    thick  = 2
 
     ; To label minor ticks on the axis use Martin Shultz program LogLevels.
     ; Set YTICKS to one less than the number of ticks returned by LogLevels.
-    ticks = LogLevels([10,2000])
+    ticks  = LogLevels([10,2000])
     nticks = N_Elements(ticks)
 
     ; Open a window and return its reference to the user.
-    aWindow = Window(WINDOW_TITLE="Grid on Line Plot")
+    aWindow = MrWindow(WINDOW_TITLE="Grid on Line Plot")
 
     ; Draw a line plot with a grid.
-    thePlot = MrPlot(time, data, XGridStyle=1, YGridStyle=1, XTickLen=1.0, YTickLen=1.0, $
-                     Thick=thick, Color='red', XTitle='Time', YTitle='Signal', PSYM=-16, $
-                     SYMSize=1.5, SYMColor='blu7', CHARSIZE=1.5)
+    thePlot = MrPlot(time, data, XGRIDSTYLE=1, YGRIDSTYLE=1, XTICKLEN=1.0, YTICKLEN=1.0, $
+                     THICK=thick, COLOR='red', XTITLE='Time', YTITLE='Signal', PSYM=-16, $
+                     SYMSIZE=1.5, SYMCOLOR='blu7', CHARSIZE=1.5, /CURRENT)
     
 END ;*****************************************************************
 

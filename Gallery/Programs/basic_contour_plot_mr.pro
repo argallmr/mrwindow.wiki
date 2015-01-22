@@ -2,7 +2,7 @@
 ;+
 ;
 ; :Purpose:
-;   Demonstrate how to make a basic contour plot using IDL's function graphics.
+;   Demonstrate how to make a basic contour plot using MrGraphics routines.
 ;
 ;   See also::
 ;       http://www.idlcoyote.com/gallery/
@@ -43,14 +43,14 @@ PRO Basic_Contour_Plot_MR, WINDOW=aWindow
     title = 'Basic Contour Plot'
 
     ;Contour levels
-    contourLevels = cgConLevels(data, NLevels=10, MinValue=minValue)
+    contourLevels = cgConLevels(data, NLEVELS=10, MINVALUE=minValue)
 
     ; Open a window and return its reference to the user.
     aWindow = MrWindow(WINDOW_TITLE="Basic Contour Plot")
 
     ; Draw the contour plot.
-    theContour = MrContour(data, Levels=contourLevels, Color='purple', $
-                           XTitle=xtitle, YTitle=ytitle, Title=title)
+    theContour = MrContour(data, LEVELS=contourLevels, COLOR='purple', $
+                           XTITLE=xtitle, YTITLE=ytitle, TITLE=title, /CURRENT)
     
 END ;*****************************************************************
 

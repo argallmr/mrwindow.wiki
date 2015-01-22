@@ -36,14 +36,14 @@ PRO Image_Plot_With_Contours_MR, WINDOW=aWindow
 
     ; Set up variables for the contour plot. Normally, these values 
     ; would be passed into the program as positional and keyword parameters.
-    minValue = Floor(Min(img))
-    maxValue = Ceil(Max(img))
-    nLevels = 10
-    xtitle = 'X Axis'
-    ytitle = 'Y Axis'
-    position =   [0.125, 0.125, 0.9, 0.800]
+    minValue   = Floor(Min(img))
+    maxValue   = Ceil(Max(img))
+    nLevels    = 10
+    xtitle     = 'X Axis'
+    ytitle     = 'Y Axis'
+    position   = [0.125, 0.125, 0.9, 0.800]
     cbposition = [0.125, 0.865, 0.9, 0.895]
-    cbTitle = 'Data Value'
+    cbTitle    = 'Data Value'
 
     ;Contour levels
     contourLevels = cgConLevels(img, NLevels=10, MinValue=minValue)
@@ -56,16 +56,18 @@ PRO Image_Plot_With_Contours_MR, WINDOW=aWindow
     aWindow = MrWindow(WINDOW_TITLE="Image with Contours Overlayed")
     
     ;Display the image on the display. Keep its aspect ratio.
-    theImage = MrImage(img, /Axes, XTitle=xtitle, YTitle=ytitle, Position=position, $
-                       XRange=[10,20], YRange=[-100, 100], /Current)
+    x = linspace(  10,  20, 101)
+    y = linspace(-100, 100, 101)
+    theImage = MrImage(img, x, y, /AXES, XTITLE=xtitle, YTITLE=ytitle, $
+                       POSITION=position, /CURRENT, /SCALE)
 
     ;Overplot the contours.
-    theContour = MrContour(img, Levels=contourLevels, NLevels=10, Overplot=theImage, $
-                           /Current, Color='charcoal', XRange=[10,20], YRange=[-100,100])
+    theContour = MrContour(img, x, y, LEVELS=contourLevels, NLEVELS=10, OVERPLOT=theImage, $
+                           /CURRENT, COLOR='charcoal')
 
     ;Draw the color bar. Fit it to the location of the image.
-    theCB = MrColorbar(Target=theImage, Width=1.0, /Current, Palette=palette, $
-                       Title=cbTitle, CBLocation='Top', Offset=1.0)
+    theCB = MrColorbar(TARGET=theImage, WIDTH=1.0, /CURRENT, PALETTE=palette, $
+                       TITLE=cbTitle, CBLOCATION='Top', OFFSET=1.0)
     
 END ;*****************************************************************
 

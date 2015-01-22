@@ -36,14 +36,14 @@ PRO Filled_Contour_Plot_MR, WINDOW=aWindow
    
     ;Set up variables for the contour plot. Normally, these values 
     ;would be passed into the program as positional and keyword parameters.
-    minValue = Floor(Min(data))
-    maxValue = Ceil(Max(data))
-    nLevels = 10
-    xtitle = 'X Axis'
-    ytitle = 'Y Axis'
-    position =   [0.125, 0.125, 0.9, 0.800]
+    minValue   = Floor(Min(data))
+    maxValue   = Ceil(Max(data))
+    nLevels    = 10
+    xtitle     = 'X Axis'
+    ytitle     = 'Y Axis'
+    position   = [0.125, 0.125, 0.9, 0.800]
     cbposition = [0.125, 0.865, 0.9, 0.895]
-    cbTitle = 'Data Value'
+    cbTitle    = 'Data Value'
 
     ;Contour Levels
     contourLevels = cgConLevels(data, NLevels=10, MinValue=minValue)
@@ -56,16 +56,17 @@ PRO Filled_Contour_Plot_MR, WINDOW=aWindow
     aWindow = MrWindow(WINDOW_TITLE="Filled Contour Plot")
     
     ;Draw the filled contour plot.
-    theContour = MrContour(data, /Fill, Levels=contourLevels, C_Colors=Bindgen(nLevels)+1B, $
-                           /OutLine, XTitle=xtitle, YTitle=ytitle, Palette=palette)
+    theContour = MrContour(data, /FILL, LEVELS=contourLevels, C_COLORS=Bindgen(nLevels)+1B, $
+                           /OUTLINE, XTITLE=xtitle, YTITLE=ytitle, PALETTE=palette, /CURRENT)
 
     ;Increase the top window margin to fit the colorbar
-    aWindow.OYMargin = [4,5]
+    aWindow.OYMARGIN = [4,5]
 
     ;Draw the color bar.
-    theCB = MrColorbar(NColors=nlevels, Bottom=1, CBLocation='Top', width=1.0, $
-                       Range=[MinValue, MaxValue], Divisions=nlevels, /Discrete, $
-                       Title=cbTitle, TLocation='Top', Target=theContour)
+    theCB = MrColorbar(NCOLORS=nlevels, BOTTOM=1, CBLOCATION='Top', WIDTH=1.0, $
+                       RANGE=[MinValue, MaxValue], DIVISIONS=nlevels, /DISCRETE, $
+                       TITLE=cbTitle, TLOCATION='Top', TARGET=theContour, $
+                       XTICKFORMAT='(f0.2)')
     
 END ;*****************************************************************
 

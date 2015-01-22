@@ -57,13 +57,13 @@ PRO Filled_Area_Plot_MR, WINDOW=awindow
 
     ; Create closed polygons to color fill.
     yrange = plot1.yrange
-    yMin = yrange[0]
-    xpoly = [ low,  low, x[lowIndex:highIndex],  high, high]
-    ypoly = [yMin, lowY, y[lowIndex:highIndex], highY, yMin]
+    yMin   = yrange[0]
+    xpoly  = [ low,  low, x[lowIndex:highIndex],  high, high]
+    ypoly  = [yMin, lowY, y[lowIndex:highIndex], highY, yMin]
 
     ; Create a filled polygon and keep it in the data space.
-    poly1 = MrColorFill(xpoly, ypoly, /Data, Target=plot1, $
-                        Color='Dodger Blue')
+    poly1 = MrPolygon(xpoly, ypoly, /Data, TARGET=plot1, $
+                      FILL_COLOR='Dodger Blue')
                         
     ; Bring the plot forward so that it is drawn on top of the polygon
     plot1 -> Order, /Bring_Forward

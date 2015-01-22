@@ -11,7 +11,7 @@ Below you will see examples of plots that you can make using the MrWindow graphi
 
 ***
 
-## Basic Line Plot
+## Line Plot with Legend
 ![Line Plot with Legend](https://raw.githubusercontent.com/wiki/argallmr/mrwindow/Gallery/Images/line_plot_with_legend.png)
 * [Code](https://github.com/argallmr/mrwindow/wiki/Gallery/Programs/plot_with_legend_mr.pro)
 

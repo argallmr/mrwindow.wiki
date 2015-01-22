@@ -2,7 +2,7 @@
 ;
 ;+
 ; :Purpose:
-;   Demonstrate how to make a line plot with a legend using IDL's function graphics.
+;   Demonstrate how to make a line plot with a legend using MrGraphics routines.
 ;
 ;   See also::
 ;       http://www.idlcoyote.com/gallery/
@@ -31,22 +31,22 @@ PRO Logarithmic_Pressure_Plot_MR, WINDOW=aWindow
     compile_opt strictarr
     
     ; Example data. Normally passed into the program as a positional parameter.
-    data = cgScaleVector(cgDemoData(1), 30, 1200)
+    data   = cgScaleVector(cgDemoData(1), 30, 1200)
     height = cgScaleVector(Findgen(N_Elements(data)), 0, 6)
-    thick = 2
+    thick  = 2
 
     ; To label minor ticks on the axis use Martin Shultz program LogLevels.
     ; Set YTICKS to one less than the number of ticks returned by LogLevels.
-    ticks = LogLevels([10,2000])
+    ticks  = LogLevels([10,2000])
     nticks = N_Elements(ticks)
 
     ; Open a window and return its reference to the user.
     aWindow = MrWindow(WINDOW_TITLE="Logarithmic Pressure Plot")
     
     ; Draw a plot with the Y axis labelled as a reversed logarithmic axis.
-    thePlot = MrPlot(height, data, /YLog, YRange=[2000,10], YTicks=nticks-1, $
-                     YTICKV=Reverse(ticks), XTitle='Height', YTitle='Pressure', $
-                     COLOR='Red', /Current)
+    thePlot = MrPlot(height, data, /YLOG, YRANGE=[2000,10], YTICKS=nticks-1, $
+                     YTICKV=Reverse(ticks), XTITLE='Height', YTITLE='Pressure', $
+                     COLOR='Red', /CURRENT)
     
 END ;*****************************************************************
 
