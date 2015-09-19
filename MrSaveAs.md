@@ -1,0 +1,3 @@
+MrWindow includes an object, named "MrSaveAs", for saving your graphics to files. You can save pdf, ps, eps, png, jpeg and tiff images, as well as gifs. If you have ImageMagick installed on your computer, the raster images (png, jpeg, tiff, and gif) will be transformed into publication-quality images.
+
+The MrSaveAs object is not limited to MrWindow graphics windows. As you will see in the examples, it also works with normal direct graphics windows.
